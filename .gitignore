@@ -1,0 +1,11 @@
+# Admin secrets & local backups
+admin.config.json
+assets/data/backups/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+*.tmp
