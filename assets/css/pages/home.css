@@ -142,7 +142,9 @@
   font-weight: var(--fw-black);
   font-variation-settings: "wght" 800, "wdth" 75, "opsz" 96;
   line-height: var(--lh-mega);
-  letter-spacing: var(--ls-mega);
+  /* the proximity effect swings each glyph between light/wide and black/narrow;
+     with tight negative tracking the black glyphs collided with their neighbours */
+  letter-spacing: 0.01em;
   color: var(--c-bone);
   white-space: nowrap;
   hyphens: manual;
