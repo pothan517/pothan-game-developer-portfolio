@@ -11,8 +11,8 @@ window.SITE_CONTENT = {
   "channels": [
     {
       "name": "GitHub",
-      "handle": "@username",
-      "url": "https://github.com/",
+      "handle": "@pothan517",
+      "url": "https://github.com/pothan517",
       "menu": true
     },
     {
