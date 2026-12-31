@@ -3,8 +3,8 @@
    Edits window.SITE_CONTENT. Two modes:
    - server: opened via admin-server.js (http://localhost) → "Save"
      writes assets/data/content.js directly (password protected).
-   - file:   opened from disk / static host → "Save" downloads a new
-     content.js to replace assets/data/content.js by hand.
+   - online: Cloudflare Worker → commits content and media to GitHub.
+   - file:   opened from disk / static host → "Save" downloads content.js.
    Drafts autosave to localStorage; "Preview" shows the draft on the site.
    ===================================================================== */
 (function (W, D) {
@@ -13,6 +13,8 @@
   var PUBLISHED;
   var DRAFT_KEY = 'inv-content-draft', PREVIEW_KEY = 'inv-content-preview', TOKEN_KEY = 'inv-admin-token';
   var data, server = false, token = '', tab = 'general', dirty = false;
+  var API_BASE = String(W.PORTFOLIO_ADMIN_API || '').replace(/\/$/, '');
+  var remoteAdmin = !!API_BASE;
   var I = (W.I18N && W.I18N.en) || {};
 
   /* ---------------- helpers ---------------- */
@@ -46,7 +48,7 @@
   function normalise(c) {
     c = c || {};
     c.profile = c.profile || {};
-    ['channels', 'projects', 'games', 'gameStats', 'loadout', 'timeline', 'bars', 'equipped', 'homeStats', 'marquee'].forEach(function (k) { if (!Array.isArray(c[k])) c[k] = []; });
+    ['channels', 'projects', 'games', 'certifications', 'gameStats', 'loadout', 'timeline', 'bars', 'equipped', 'homeStats', 'marquee'].forEach(function (k) { if (!Array.isArray(c[k])) c[k] = []; });
     c.skillLevels = c.skillLevels || {};
     if (!c.text || typeof c.text !== 'object' || c.text.en) c.text = (c.text && c.text.en) || {};
     return c;
@@ -133,6 +135,46 @@
     return wrap;
   }
 
+
+  /* ---------------- game media manager ---------------- */
+  function gameMediaEditor(g) {
+    if (!Array.isArray(g.screenshots)) g.screenshots = [];
+    var box = h('section', { class: 'ad-media' });
+    var status = h('p', { class: 'ad-dim ad-small', text: 'Upload images and MP4/WebM videos directly to this portfolio. Uploads are available in server mode after admin login. Remember to press Save after managing media.' });
+    var preview = h('div', { class: 'ad-media__grid' });
+    var coverInput = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif' });
+    var shotsInput = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif', multiple: true });
+    var videoInput = h('input', { type: 'file', accept: 'video/mp4,video/webm' });
+    function upload(file, kind, done) {
+      if (!remoteAdmin) { toast('Media uploads require the authenticated online Admin Panel.', true); return; }
+      var max = kind === 'video' ? 8 * 1024 * 1024 : 5 * 1024 * 1024;
+      if (file.size > max) { toast('File too large. ' + (kind === 'video' ? 'Video limit: 8 MB.' : 'Image limit: 5 MB.'), true); return; }
+      var reader = new FileReader();
+      reader.onload = function () {
+        var payload = String(reader.result).split(',')[1] || '';
+        api('/api/upload', { category: 'games', itemId: g.id || slug(str(g.title)), name: file.name, mime: file.type, data: payload })
+          .then(function (r) { if (r.__status === 401) { showLogin(); throw new Error('Session expired'); } if (!r.ok) throw new Error(r.error || 'Upload failed'); done(r.path); markDirty(); toast('Media uploaded. Press Save to publish it.'); })
+          .catch(function (e) { toast(e.message || 'Upload failed.', true); });
+      };
+      reader.onerror = function () { toast('Could not read this file.', true); };
+      reader.readAsDataURL(file);
+    }
+    function removeFrom(arr, index) { var path = arr[index]; deleteMedia(path, function () { arr.splice(index, 1); markDirty(); render(); }); }
+    function render() {
+      preview.innerHTML = '';
+      if (g.coverImage) preview.appendChild(h('div', { class: 'ad-media__item' }, [h('img', { src: g.coverImage, alt: 'Game cover preview' }), h('div', { class: 'ad-media__caption' }, [h('span', { text: 'Cover image' }), h('button', { type: 'button', class: 'ad-icon ad-danger', text: 'Remove', onclick: function () { deleteMedia(g.coverImage, function () { g.coverImage = ''; markDirty(); render(); }); } })])]));
+      g.screenshots.forEach(function (src, i) { preview.appendChild(h('div', { class: 'ad-media__item' }, [h('img', { src: src, alt: 'Gameplay screenshot ' + (i + 1) }), h('div', { class: 'ad-media__caption' }, [h('span', { text: 'Screenshot ' + (i + 1) }), h('button', { type: 'button', class: 'ad-icon ad-danger', text: 'Remove', onclick: function () { removeFrom(g.screenshots, i); } })])])); });
+      if (g.video) preview.appendChild(h('div', { class: 'ad-media__item ad-media__video' }, [h('video', { src: g.video, controls: true, preload: 'metadata' }), h('div', { class: 'ad-media__caption' }, [h('span', { text: 'Uploaded gameplay video' }), h('button', { type: 'button', class: 'ad-icon ad-danger', text: 'Remove', onclick: function () { deleteMedia(g.video, function () { g.video = ''; markDirty(); render(); }); } })])]));
+      if (!preview.children.length) preview.appendChild(h('p', { class: 'ad-dim ad-small', text: 'No media added yet. Upload a cover, screenshots or gameplay video.' }));
+    }
+    coverInput.addEventListener('change', function () { var f = coverInput.files[0]; if (f) upload(f, 'image', function (path) { g.coverImage = path; render(); }); coverInput.value = ''; });
+    shotsInput.addEventListener('change', function () { var files = Array.prototype.slice.call(shotsInput.files || []); files.forEach(function (f) { upload(f, 'image', function (path) { g.screenshots.push(path); render(); }); }); shotsInput.value = ''; });
+    videoInput.addEventListener('change', function () { var f = videoInput.files[0]; if (f) upload(f, 'video', function (path) { g.video = path; render(); }); videoInput.value = ''; });
+    box.appendChild(h('header', { class: 'ad-sec__head' }, [h('h3', { text: 'Game media library' }), status]));
+    box.appendChild(grid([h('label', { class: 'ad-field' }, [h('span', { text: 'Cover image' }), coverInput, h('small', { text: 'PNG, JPG, WebP or GIF · max 5 MB' })]), h('label', { class: 'ad-field' }, [h('span', { text: 'Gameplay screenshots' }), shotsInput, h('small', { text: 'Select multiple images · max 5 MB each' })]), h('label', { class: 'ad-field' }, [h('span', { text: 'Gameplay video' }), videoInput, h('small', { text: 'MP4 or WebM · max 8 MB' })])]));
+    box.appendChild(preview); render(); return box;
+  }
+
   /* ---------------- tabs ---------------- */
   var TABS = {};
 
@@ -184,7 +226,7 @@
       section('Games', 'The level cards on the games page. A "Next level" card is added to the end automatically.', [
         listEditor(data.games, {
           addLabel: 'Add game', title: function (g) { return str(g.title) || 'New game'; },
-          create: function () { return { id: '', cover: 'city', status: '', title: '', genre: '', role: '', engine: '', year: '', desc: '', tags: [], link: '', linkLabel: '', notes: [] }; },
+          create: function () { return { id: '', cover: 'city', coverImage: '', screenshots: [], video: '', videoUrl: '', status: '', title: '', genre: '', role: '', engine: '', year: '', desc: '', tags: [], link: '', linkLabel: '', notes: [] }; },
           build: function (g, retitle) { return h('div', {}, [
             fText(g, 'title', 'Game title', { wide: true, onInput: function () { g.id = slug(g.title); retitle(); } }),
             grid([fText(g, 'status', 'Status', { ph: 'In development' }), fText(g, 'genre', 'Genre'), fText(g, 'role', 'My role')]),
@@ -192,7 +234,9 @@
             fText(g, 'desc', 'Description', { area: true, wide: true }),
             fTags(g, 'tags', 'Tags'),
             grid([fText(g, 'link', 'Link (Steam, itch.io…)', { type: 'url', help: 'Empty hides the button; with a button label (e.g. Coming soon) it shows as inactive.' }), fText(g, 'linkLabel', 'Button label')]),
-            fList(g, 'notes', 'Developer notes (back of the card)')
+            fList(g, 'notes', 'Developer notes (back of the card)'),
+            fText(g, 'videoUrl', 'YouTube / Vimeo video URL', { type: 'url', wide: true, ph: 'https://www.youtube.com/watch?v=…', help: 'Optional. Use this for a hosted gameplay trailer instead of uploading a large video.' }),
+            gameMediaEditor(g)
           ]); }
         })
       ]),
@@ -211,6 +255,50 @@
         })
       ])
     ];
+  };
+
+  function certificateMediaEditor(cert) {
+    var box = h('div', { class: 'ad-media' });
+    var input = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,application/pdf' });
+    var preview = h('div', { class: 'ad-media__grid' });
+    function render() {
+      preview.innerHTML = '';
+      if (cert.media) {
+        var node = cert.media.toLowerCase().endsWith('.pdf')
+          ? h('a', { class: 'ad-btn', href: cert.media, target: '_blank', rel: 'noopener', text: 'Open certificate PDF ↗' })
+          : h('img', { src: cert.media, alt: 'Certificate preview' });
+        preview.appendChild(h('div', { class: 'ad-media__item' }, [node, h('div', { class: 'ad-media__caption' }, [h('span', { text: 'Certificate media' }), h('button', { type: 'button', class: 'ad-icon ad-danger', text: 'Remove', onclick: function () { deleteMedia(cert.media, function () { cert.media = ''; markDirty(); render(); }); } })])]));
+      } else preview.appendChild(h('p', { class: 'ad-dim ad-small', text: 'No certificate file uploaded.' }));
+    }
+    input.addEventListener('change', function () {
+      var file = input.files && input.files[0]; input.value = ''; if (!file) return;
+      if (!remoteAdmin) return toast('Certificate uploads require the authenticated online Admin Panel.', true);
+      if (file.size > 5 * 1024 * 1024) return toast('Certificate file limit: 5 MB.', true);
+      var reader = new FileReader(); reader.onload = function () {
+        api('/api/upload', { category: 'certifications', itemId: cert.id || slug(cert.title), name: file.name, mime: file.type, data: String(reader.result).split(',')[1] || '' })
+          .then(function (r) { if (r.__status === 401) { showLogin(); throw new Error('Session expired'); } if (!r.ok) throw new Error(r.error || 'Upload failed'); cert.media = r.path; markDirty(); render(); toast('Certificate media uploaded online. Press Save to publish.'); })
+          .catch(function (e) { toast(e.message || 'Upload failed.', true); });
+      }; reader.onerror = function () { toast('Could not read certificate file.', true); }; reader.readAsDataURL(file);
+    });
+    box.appendChild(h('header', { class: 'ad-sec__head' }, [h('h3', { text: 'Certificate media' }), h('p', { class: 'ad-dim ad-small', text: 'Upload images or PDFs through the authenticated online Worker. Files are committed to GitHub and become public with the site. Only an authenticated admin can upload.' })]));
+    box.appendChild(grid([h('label', { class: 'ad-field' }, [h('span', { text: 'Certificate image / PDF' }), input, h('small', { text: 'PNG, JPG, WebP or PDF · maximum 5 MB' })])])); box.appendChild(preview); render(); return box;
+  }
+
+  TABS.certifications = function () {
+    return [section('Certifications', 'Manage earned credentials. Only published entries appear publicly. Do not add a credential until it has actually been earned.', [
+      listEditor(data.certifications, {
+        addLabel: 'Add certificate', title: function (c) { return str(c.title) || 'New certificate'; },
+        create: function () { return { id: '', title: '', issuer: '', date: '', description: '', credentialId: '', verificationUrl: '', media: '', published: false }; },
+        build: function (c, retitle) { return h('div', {}, [
+          fText(c, 'title', 'Certificate title', { wide: true, onInput: function () { c.id = slug(c.title); retitle(); } }),
+          grid([fText(c, 'issuer', 'Issuing organization'), fText(c, 'date', 'Completion date', { ph: '2026-12' })]),
+          fText(c, 'description', 'Description', { area: true, wide: true }),
+          grid([fText(c, 'credentialId', 'Credential ID'), fText(c, 'verificationUrl', 'Verification URL', { type: 'url' })]),
+          fBool(c, 'published', 'Publish this certificate', 'Unpublished credentials remain private in the content data and are not shown publicly.'),
+          certificateMediaEditor(c)
+        ]); }
+      })
+    ])];
   };
 
   var GLYPHS = [['code', 'Code </>'], ['terminal', 'Terminal'], ['window', 'Window / app'], ['cube', 'Cube / 3D'], ['bot', 'Bot'], ['branch', 'Git branch'], ['box', 'Package / box'], ['db', 'Database'], ['gamepad', 'Gamepad'], ['globe', 'Web / globe'], ['bolt', 'Bolt'], ['star', 'Star']];
@@ -328,6 +416,7 @@
     (function strip(o) { if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (k.slice(0, 2) === '__') delete o[k]; else strip(o[k]); }); })(c);
     c.projects.forEach(function (p, i) { if (!p.id) p.id = slug(str(p.title)) || 'project-' + (i + 1); });
     c.games.forEach(function (g, i) { if (!g.id) g.id = slug(str(g.title)) || 'game-' + (i + 1); });
+    c.certifications.forEach(function (v, i) { if (!v.id) v.id = slug(str(v.title)) || 'certificate-' + (i + 1); });
     return c;
   }
   function fileText(c) {
@@ -339,8 +428,13 @@
     D.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   function api(path, body) {
-    return fetch(path, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', 'X-Admin-Token': token }, body: body ? JSON.stringify(body) : undefined })
+    return fetch((remoteAdmin ? API_BASE : '') + path, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', 'X-Admin-Token': token }, body: body ? JSON.stringify(body) : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.__status = r.status; return j; }); });
+  }
+  function deleteMedia(path, done) {
+    if (!path) { done(); return; }
+    if (!remoteAdmin) { toast('Media deletion requires the authenticated online Admin Panel.', true); return; }
+    api('/api/delete-media', { path: path }).then(function (r) { if (r.__status === 401) { showLogin(); throw new Error('Session expired'); } if (!r.ok) throw new Error(r.error || 'Media deletion failed'); done(); toast('Media deleted from the online repository.'); }).catch(function (e) { toast(e.message || 'Media deletion failed.', true); });
   }
 
   function save() {
@@ -358,8 +452,8 @@
       if (!j.ok) { toast('Could not save: ' + (j.error || 'error'), true); return; }
       c.updated = j.updated; PUBLISHED = normalise(clone(c)); data = normalise(clone(c));
       store(PREVIEW_KEY, null); markDirty(); hideNotice();
-      toast('Saved — site updated ✓');
-    }).catch(function () { btn.disabled = false; btn.textContent = 'Save'; toast('Server unreachable. Is admin-server.js running?', true); });
+      toast(remoteAdmin ? 'Published to GitHub. Pages deployment may take a short moment.' : 'Saved — site updated ✓');
+    }).catch(function () { btn.disabled = false; btn.textContent = 'Save'; toast(remoteAdmin ? 'Online Admin API unreachable. Check its deployment and URL.' : 'Server unreachable. Is admin-server.js running?', true); });
   }
 
   function notice(html, kind) { var n = $('#ad-notice'); n.innerHTML = html; n.className = 'ad-notice ad-notice--' + (kind || 'info'); n.hidden = false; }
@@ -381,9 +475,9 @@
       } catch (e) {}
     }
     $('#ad-app').hidden = false; $('#ad-login').hidden = true;
-    $('#ad-mode').textContent = server ? 'Server mode · changes are saved straight to the site' : 'File mode · Save downloads content.js';
+    $('#ad-mode').textContent = remoteAdmin ? 'Online mode · publishes to GitHub Pages' : (server ? 'Local server mode · changes are saved to this folder' : 'File mode · Save downloads content.js');
     $('#ad-save').textContent = server ? 'Save' : 'Save (download)';
-    $('#ad-logout').hidden = !server;
+    $('#ad-logout').hidden = !remoteAdmin && !server;
     markDirty();
     go(tab);
   }
@@ -415,19 +509,32 @@
     W.open('index.html', '_blank', 'noopener');
     toast('Preview opened. Close it from the yellow bar at the bottom of the site.');
   });
-  $('#ad-logout').addEventListener('click', function () { api('/api/logout', {}); token = ''; store(TOKEN_KEY, null); showLogin(); });
+  $('#ad-logout').addEventListener('click', function () {
+    api('/api/logout', {}).catch(function () {}).then(function () {
+      token = '';
+      try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      showLogin();
+    });
+  });
   $('#ad-login-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var err = $('#ad-login-err'); err.textContent = '';
     api('/api/login', { password: $('#ad-password').value }).then(function (j) {
-      if (j.token) { token = j.token; try { sessionStorage.setItem(TOKEN_KEY, token); } catch (x) {} $('#ad-password').value = ''; start(); }
+      if (j.token) { token = j.token; try { sessionStorage.setItem(TOKEN_KEY, token); } catch (x) {} $('#ad-password').value = ''; if (remoteAdmin) { api('/api/status').then(function (state) { if (!state.server || !state.authed || !state.content) throw new Error('Could not load published content'); PUBLISHED = normalise(clone(state.content)); start(); }).catch(function (e) { token = ''; store(TOKEN_KEY, null); err.textContent = e.message || 'Could not load published content.'; }); } else start(); }
       else err.textContent = j.error === 'locked' ? 'Too many failed attempts. Try again in ' + j.retry + ' s.' : 'Wrong password.';
     }).catch(function () { err.textContent = 'Server unreachable.'; });
   });
   W.addEventListener('beforeunload', function (e) { if (dirty && server) { e.preventDefault(); e.returnValue = ''; } });
 
-  // Mode detection: served by admin-server.js → server mode with login
-  if (/^https?:$/.test(location.protocol)) {
+  // Online Cloudflare Worker mode, local Node server mode, or static file mode.
+  if (remoteAdmin) {
+    server = true;
+    try { token = sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    fetch(API_BASE + '/api/status', { headers: { 'X-Admin-Token': token } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.server && j.authed && j.content) { PUBLISHED = normalise(clone(j.content)); start(); }
+      else showLogin();
+    }).catch(function () { showLogin(); notice('Online Admin API is not reachable. Check the Worker URL in <code>assets/data/remote-admin-config.js</code>.', 'warn'); });
+  } else if (/^https?:$/.test(location.protocol)) {
     try { token = sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
     fetch('/api/status', { headers: { 'X-Admin-Token': token } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (j && j.server) { server = true; if (j.authed) start(); else showLogin(); } else start();

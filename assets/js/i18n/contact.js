@@ -7,24 +7,24 @@
   I.en = I.en || {};
 
   Object.assign(I.en, {
-    'contact.meta.title': 'Contact — Player Name',
-    'contact.meta.description': 'Get in touch with Player Name: a project, a job opportunity or just a hello.',
+    'contact.meta.title': 'Contact — Badisa Pothan Kumar',
+    'contact.meta.description': 'Contact Badisa Pothan Kumar about game development, internships or collaboration.',
 
     'contact.hero.label': '[INV-005] — Save point',
     'contact.hero.title': 'Let\'s design <em>the next level</em> together.',
     'contact.hero.copy': 'Copy',
-    'contact.hero.emailAria': 'Copy email address: you@example.com',
-    'contact.hero.sub': 'A project idea, a job opportunity or just a hello — I\'m open to all of it. I usually reply within a day or two.',
-    'contact.hero.status': 'Open to new projects',
+    'contact.hero.emailAria': 'Contact details will be published here soon',
+    'contact.hero.sub': 'For game-development updates and project work, visit my GitHub profile. A direct email contact will be added before the portfolio goes public.',
+    'contact.hero.status': 'Contact details will be added soon',
     'contact.hero.slot': 'Save point',
     'contact.hero.lastSave': 'Last save',
     'contact.hero.reply': 'Reply time',
-    'contact.hero.replyV': '1–2 days',
-    'contact.hero.clickHint': 'Click — copy to clipboard',
+    'contact.hero.replyV': 'GitHub profile',
+    'contact.hero.clickHint': 'Contact details will be added before publication',
 
     'contact.form.label': '[01] — Post a quest',
     'contact.form.title': 'Leave a <em>quest.</em>',
-    'contact.form.intro': 'Fill it in and hit “Save game”. Nothing goes to a server — your email app opens with a ready-made draft.',
+    'contact.form.intro': 'The message form will be enabled after a verified contact email is added. Until then, use the GitHub profile linked in the site navigation.',
     'contact.form.name': 'Your name',
     'contact.form.namePh': 'What should I call you?',
     'contact.form.email': 'Email',
@@ -59,7 +59,7 @@
     'contact.form.mailSign': 'From',
 
     'contact.channels.label': '[02] — Channels',
-    'contact.channels.title': 'Or reach me <em>directly.</em>',
+    'contact.channels.title': 'Contact <em>details.</em>',
     'contact.channels.email': 'Email',
 
     'contact.continue.label': '[03] — Continue?',

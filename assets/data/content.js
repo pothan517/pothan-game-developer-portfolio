@@ -2,351 +2,258 @@
    "text" overrides any i18n key (see admin → All texts). */
 window.SITE_CONTENT = {
   "version": 2,
-  "updated": "2026-10-19",
+  "updated": "2026-12-31",
   "profile": {
-    "name": "Player Name",
-    "email": "you@example.com",
-    "school": "Your School",
-    "program": "Your Program"
+    "name": "Badisa Pothan Kumar",
+    "email": "pothankumarchekry@gmail.com",
+    "school": "Jawaharlal Nehru Technological University Anantapur (JNTUA)",
+    "program": "B.Tech Computer Science and Engineering · III B.Tech",
+    "headline": "Unity Game Developer · PC-first, mobile-capable",
+    "platformFocus": "PC game development is my primary focus. I also build with mobile controls and responsive gameplay in mind.",
+    "careerFocus": "Gameplay programming, 3D game development, mechanics and systems, and complete interactive experiences.",
+    "education": "B.Tech CSE · JNTUA · III B.Tech"
   },
   "channels": [
     {
       "name": "GitHub",
-      "handle": "@username",
-      "url": "https://github.com/",
+      "handle": "github.com/pothan517",
+      "url": "https://github.com/pothan517",
       "menu": true
-    },
-    {
-      "name": "LinkedIn",
-      "handle": "in/username",
-      "url": "https://www.linkedin.com/",
-      "menu": true
-    },
-    {
-      "name": "itch.io",
-      "handle": "",
-      "url": "",
-      "menu": false
     }
   ],
   "projects": [
     {
-      "id": "project-one",
-      "title": "Project One",
-      "category": "Web app",
-      "status": "Active",
-      "year": "2026",
-      "summary": "A one or two sentence summary of the project: what it does, who it is for and why you built it.",
-      "features": [
-        "A key feature or highlight",
-        "Another thing worth mentioning",
-        "A technical detail you are proud of"
-      ],
-      "stack": [
-        "JavaScript",
-        "Node.js"
-      ],
-      "repo": "https://github.com/",
-      "demo": "",
-      "private": false
-    },
-    {
-      "id": "project-two",
-      "title": "Project Two",
-      "category": "Automation",
+      "id": "advanced-3d-endless-runner",
+      "title": "Advanced 3D Endless Runner",
+      "category": "Unity Game",
       "status": "Completed",
-      "year": "2025",
-      "summary": "Describe the problem this project solves and the result. Keep it short — the card has room for a summary, a few highlights and the stack.",
-      "features": [
-        "What makes it useful",
-        "How it works under the hood",
-        "What you learned building it"
-      ],
-      "stack": [
-        "Python",
-        "REST API"
-      ],
-      "repo": "",
-      "demo": "",
-      "private": true
-    },
-    {
-      "id": "project-three",
-      "title": "Project Three",
-      "category": "Tool",
-      "status": "In progress",
       "year": "2026",
-      "summary": "A placeholder for a third project. Add, remove and reorder projects from the admin panel or directly in this file.",
+      "summary": "A complete, gameplay-tested 3D endless runner built in Unity 6 and C#. Developed with PC gameplay as the primary target, with responsive touch controls also tested for mobile.",
       "features": [
-        "Highlight one",
-        "Highlight two"
+        "Three-lane player movement and jump mechanics",
+        "Endless road segment spawning with obstacle and coin generation",
+        "Score flow, countdown, pause, game-over, retry and main-menu UI",
+        "Audio controls and gameplay testing",
+        "PC-first gameplay design with keyboard input; mobile touch controls also implemented and tested"
       ],
       "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        "Unity 6",
+        "C#",
+        "3D Gameplay",
+        "UI Systems"
       ],
-      "repo": "",
-      "demo": "https://example.com/",
+      "repo": "https://github.com/pothan517/Advanced-3D-Endless-Runner",
+      "demo": "",
       "private": false
     }
   ],
+  "certifications": [],
   "games": [
     {
-      "id": "game-one",
+      "id": "advanced-3d-endless-runner",
       "cover": "city",
-      "status": "In development",
-      "title": "Game One",
-      "genre": "Action",
-      "role": "Solo developer",
-      "engine": "Engine · Language",
-      "year": "2026",
-      "desc": "A short pitch for your game: the genre, the hook and where it stands right now.",
-      "tags": [
-        "PC",
-        "Singleplayer"
-      ],
-      "link": "",
-      "linkLabel": "Coming soon",
-      "notes": [
-        "What you built: a system, a mechanic or a tool.",
-        "A challenge you ran into and how you solved it.",
-        "What is next for the project."
-      ]
-    },
-    {
-      "id": "game-two",
-      "cover": "shelf",
       "status": "Completed",
-      "title": "Game Jam Entry",
-      "genre": "Prototype",
-      "role": "Gameplay programming",
-      "engine": "Engine · Language",
-      "year": "2025",
-      "desc": "A game made in a limited time at a game jam. Mention the theme, the team and the result.",
+      "title": "Advanced 3D Endless Runner",
+      "genre": "3D Endless Runner",
+      "role": "Solo development project",
+      "engine": "Unity 6 · C#",
+      "year": "2026",
+      "desc": "A complete, gameplay-tested 3D endless runner built with Unity 6 and C#. PC is the primary platform focus, with mobile touch controls supported as a secondary capability.",
       "tags": [
-        "Game Jam",
-        "48h"
-      ],
-      "link": "https://itch.io/",
-      "linkLabel": "Play ▶",
-      "notes": [
-        "Scoped the idea to fit the deadline.",
-        "Shipped a playable build with the team."
-      ]
-    },
-    {
-      "id": "game-three",
-      "cover": "tetris",
-      "status": "Ongoing",
-      "title": "Prototypes",
-      "genre": "Mechanic prototypes",
-      "role": "Programming & design",
-      "engine": "Engine · Language",
-      "year": "",
-      "desc": "Small experiments: movement, physics, AI or anything you have been exploring.",
-      "tags": [
-        "Prototype"
+        "PC-first",
+        "WebGL",
+        "Mobile controls",
+        "3D",
+        "Single-player",
+        "Unity 6"
       ],
       "link": "",
-      "linkLabel": "",
+      "linkLabel": "itch.io release page coming soon",
       "notes": [
-        "Explored a mechanic in a small, testable scope."
+        "Implemented three-lane movement, jumping and responsive keyboard, mouse and touch start controls.",
+        "Built endless road progression with timed obstacle and coin spawning.",
+        "Added scoring, countdown, pause, game-over, retry, main menu and persistent audio toggle.",
+        "Added a player death animation and tested the gameplay flow.",
+        "Tested the mobile portrait layout and prepared a WebGL build for itch.io.",
+        "Backed up the complete Unity source project on GitHub.",
+        "PC is the primary development target; mobile touch controls are supported as a secondary platform capability."
       ]
     }
   ],
   "gameStats": [
     {
-      "value": "3",
-      "label": "projects",
-      "bar": 0.6
+      "value": "1",
+      "label": "completed Unity game",
+      "bar": 0.25
     },
     {
-      "value": "2",
-      "label": "jams",
-      "bar": 0.4
+      "value": "1",
+      "label": "gameplay-tested project",
+      "bar": 0.25
     },
     {
-      "value": "∞",
-      "label": "playtests",
-      "bar": 1
+      "value": "10",
+      "label": "projects in learning roadmap",
+      "bar": 0.5
     }
   ],
   "loadout": [
     {
-      "name": "Engine",
-      "glyph": "En",
-      "role": "Game engine"
+      "name": "Unity 6",
+      "glyph": "cube",
+      "role": "Game engine used for the completed project"
     },
     {
-      "name": "Language",
-      "glyph": "Ln",
-      "role": "Game logic"
+      "name": "C#",
+      "glyph": "code",
+      "role": "Gameplay scripting"
     },
     {
-      "name": "Art tool",
-      "glyph": "Ar",
-      "role": "Sprites & UI"
+      "name": "Git & GitHub",
+      "glyph": "branch",
+      "role": "Version control and source backup for the completed Unity project."
     },
     {
-      "name": "Audio tool",
-      "glyph": "Au",
-      "role": "Sound & music"
+      "name": "3D Gameplay",
+      "glyph": "gamepad",
+      "role": "Movement, jumping and gameplay loop"
     },
     {
-      "name": "Git",
-      "glyph": "Git",
-      "role": "Version control"
+      "name": "Unity UI",
+      "glyph": "window",
+      "role": "Menus, HUD and game flow"
     },
     {
-      "name": "Storefront",
-      "glyph": "St",
-      "role": "Publishing"
+      "name": "Audio",
+      "glyph": "bolt",
+      "role": "Audio playback and toggle controls"
+    },
+    {
+      "name": "PC-first Development",
+      "glyph": "gamepad",
+      "role": "Primary platform focus, with mobile controls as a secondary capability"
     }
   ],
   "timeline": [
     {
-      "year": "2022",
-      "title": "First steps",
-      "text": "Where your journey started — the first language, tutorial or project."
+      "year": "B.Tech",
+      "title": "Computer Science & Engineering",
+      "text": "Studying B.Tech CSE at Jawaharlal Nehru Technological University Anantapur (JNTUA)."
     },
     {
-      "year": "2023",
-      "title": "First project",
-      "text": "The first thing you built that other people used or played."
-    },
-    {
-      "year": "2024",
-      "title": "Education",
-      "text": "Your school, bootcamp or course and what you focused on."
-    },
-    {
-      "year": "2025",
-      "title": "Leveling up",
-      "text": "A bigger project, a job, an internship or a competition."
+      "year": "2026",
+      "title": "Unity development journey",
+      "text": "Built and completed an Advanced 3D Endless Runner using Unity 6 and C#."
     },
     {
       "year": "2026 — Today",
-      "title": "Now",
-      "text": "What you are working on right now."
+      "title": "Building the portfolio",
+      "text": "The endless runner is complete, gameplay-tested and backed up on GitHub. I am polishing its release presentation and portfolio, then moving to a 3D Platformer."
     }
   ],
   "bars": [
     {
-      "label": "Game development",
-      "value": 80
+      "label": "Unity game development",
+      "value": 45
     },
     {
-      "label": "Software",
-      "value": 75
+      "label": "C# gameplay scripting",
+      "value": 35
     },
     {
-      "label": "Design",
-      "value": 60
+      "label": "Gameplay implementation",
+      "value": 45
     }
   ],
   "skillLevels": {
-    "unity": 4,
-    "csharp": 4,
+    "unity": 3,
+    "csharp": 2,
     "gameplay": 3,
-    "physics": 3,
-    "shader": 2,
-    "git": 4,
-    "problem": 5,
-    "team": 4,
-    "lang": 3,
-    "db": 4,
-    "apps": 3,
-    "barcode": 3,
-    "reports": 3
+    "physics": 2,
+    "shader": 1,
+    "git": 1,
+    "problem": 3,
+    "team": 1,
+    "lang": 2,
+    "db": 1,
+    "apps": 1,
+    "barcode": 1,
+    "reports": 1
   },
   "equipped": [
     {
-      "glyph": "code",
-      "rarity": "epic",
-      "name": "Language A",
-      "type": "Language",
-      "flavor": "What you use it for."
-    },
-    {
-      "glyph": "code",
-      "rarity": "rare",
-      "name": "Language B",
-      "type": "Language",
-      "flavor": "What you use it for."
-    },
-    {
       "glyph": "cube",
+      "rarity": "epic",
+      "name": "Unity 6",
+      "type": "Game Engine",
+      "flavor": "Used to build and test the completed 3D endless runner."
+    },
+    {
+      "glyph": "code",
       "rarity": "rare",
-      "name": "Game engine",
-      "type": "Engine",
-      "flavor": "Games and prototypes."
+      "name": "C#",
+      "type": "Programming",
+      "flavor": "Used for player movement, spawning and gameplay systems."
+    },
+    {
+      "glyph": "gamepad",
+      "rarity": "rare",
+      "name": "Gameplay Mechanics",
+      "type": "Development",
+      "flavor": "Lane switching, jumping, obstacles and coin collection."
     },
     {
       "glyph": "window",
       "rarity": "common",
-      "name": "Framework",
-      "type": "Framework",
-      "flavor": "Apps and interfaces."
+      "name": "Unity UI",
+      "type": "Interface",
+      "flavor": "HUD, countdown, pause, game-over and menu flows."
     },
     {
-      "glyph": "db",
+      "glyph": "bolt",
       "rarity": "common",
-      "name": "Database",
-      "type": "Data",
-      "flavor": "Storing and querying data."
-    },
-    {
-      "glyph": "star",
-      "rarity": "legendary",
-      "name": "Signature skill",
-      "type": "Specialty",
-      "flavor": "The one thing you are best at."
+      "name": "Audio Controls",
+      "type": "Implementation",
+      "flavor": "Audio playback and an on/off toggle."
     },
     {
       "glyph": "branch",
       "rarity": "common",
       "name": "Git & GitHub",
-      "type": "Tool",
-      "flavor": "Version control and collaboration."
-    },
-    {
-      "glyph": "box",
-      "rarity": "rare",
-      "name": "Docker",
-      "type": "Tool",
-      "flavor": "Packaging and deploying services."
+      "type": "Workflow",
+      "flavor": "Used to back up the complete Advanced 3D Endless Runner source project."
     }
   ],
   "homeStats": [
     {
-      "value": "3",
-      "label": "games in the inventory",
-      "fill": 0.5
+      "value": "01",
+      "label": "completed Unity project",
+      "fill": 0.35
     },
     {
-      "value": "3",
-      "label": "software projects",
-      "fill": 0.66
+      "value": "06",
+      "label": "major gameplay systems implemented",
+      "fill": 0.6
     },
     {
-      "value": "24/7",
-      "label": "curiosity",
-      "fill": 0.82
+      "value": "10",
+      "label": "projects in the long-term roadmap",
+      "fill": 0.75
     },
     {
-      "value": "∞",
-      "label": "drive to learn",
-      "fill": 1
+      "value": "2026",
+      "label": "first portfolio milestone",
+      "fill": 0.9
     }
   ],
   "marquee": [
-    "Skill One",
-    "Skill Two",
-    "Skill Three",
-    "Skill Four",
-    "Skill Five",
-    "Skill Six"
+    "Unity 6",
+    "C#",
+    "3D Game Development",
+    "Gameplay Systems",
+    "Player Movement",
+    "UI Implementation",
+    "Game Testing"
   ],
   "text": {}
 };

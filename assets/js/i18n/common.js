@@ -4,7 +4,7 @@
     'common.skip': 'Skip to content',
     'common.city': 'LOCAL',
 
-    'nav.homeLabel': 'Player Name — Home',
+    'nav.homeLabel': 'Badisa Pothan Kumar — Home',
     'nav.mainLabel': 'Main menu',
     'nav.menu': 'Menu',
     'nav.close': 'Close',
@@ -44,7 +44,7 @@
     'footer.next': 'Next slot',
     'footer.newGame': 'New Game+',
     'footer.hint': 'Keep scrolling — loading level',
-    'footer.made': 'Built with the Inventory template.',
+    'footer.made': 'Designed with the INVENTORY template.',
     'footer.top': 'Back to top ↑',
 
     'toast.copied': 'Copied to clipboard',

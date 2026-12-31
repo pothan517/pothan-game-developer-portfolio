@@ -7,7 +7,7 @@
   I.en = I.en || {};
 
   Object.assign(I.en, {
-    'games.meta.title': 'Games — Player Name',
+    'games.meta.title': 'Games — Badisa Pothan Kumar',
 
     'games.hud.hp': 'HP',
     'games.hud.score': 'Score',
@@ -19,7 +19,7 @@
     'games.hero.line2': 'Select.',
     'games.hero.titleLabel': 'Level select.',
     'games.hero.prompt': '▶ Scroll to start',
-    'games.hero.lead': 'A short intro to your game development work: the games you have shipped or are building, the engines you use and the jams you have joined.',
+    'games.hero.lead': 'My current game portfolio features an independently developed 3D endless runner made with Unity 6 and C#. PC is my primary development target, with mobile controls supported as a secondary capability. The game is complete and gameplay-tested.',
     'games.hero.world': 'World 1',
     'games.hero.worldHint': 'Pick a level',
     'games.hero.player': 'Player 1',
@@ -28,10 +28,10 @@
 
     'games.intro.label': 'Player info',
     'games.intro.title': 'From idea <em>to release.</em>',
-    'games.intro.body': 'Describe how you approach game development: what you care about in a game, the kind of projects you enjoy and what you are working on right now.',
+    'games.intro.body': 'I learn by building complete playable projects. My first completed project brought together movement, jumping, procedural road progression, obstacle and coin spawning, scoring, menus, audio controls and gameplay testing.',
     'games.intro.stat1': 'projects',
-    'games.intro.stat2': 'jams',
-    'games.intro.stat3': 'playtests',
+    'games.intro.stat2': 'game projects',
+    'games.intro.stat3': 'tested project',
 
     'games.levels.label': 'Levels',
     'games.levels.title': 'Game projects',

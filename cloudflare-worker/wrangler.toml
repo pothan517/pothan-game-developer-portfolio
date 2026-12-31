@@ -1,0 +1,10 @@
+name = "badisa-portfolio-admin"
+main = "src/index.js"
+compatibility_date = "2026-12-31"
+
+[vars]
+SITE_ORIGIN = "https://pothan517.github.io"
+GITHUB_OWNER = "pothan517"
+GITHUB_REPO = "pothan-game-developer-portfolio"
+GITHUB_BRANCH = "main"
+CONTENT_PATH = "assets/data/content.js"

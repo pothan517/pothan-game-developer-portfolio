@@ -29,6 +29,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function safeUrl(u) { u = String(u || '').trim(); return /^(https?:|mailto:)/i.test(u) ? u : ''; }
+  function safeMediaUrl(u) { u = String(u || '').trim(); return (/^https:\/\//i.test(u) || /^\/?assets\/uploads\/(?:games|certifications|projects|profile)\/[a-z0-9-]+\/[a-z0-9._-]+\.(?:png|jpe?g|webp|gif|mp4|webm|pdf)$/i.test(u)) ? u : ''; }
   function qsa(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
   function each(name, fn) { qsa('[data-content="' + name + '"]').forEach(fn); }
 
@@ -64,8 +65,8 @@
     }).join('');
   });
   each('channels', function (ul) {
-    var mail = P.email || OLD;
-    var rows = [{ name: 'E-mail', handle: mail, url: 'mailto:' + mail, preview: mail, mail: true }].concat(CH.map(function (c) {
+    var mail = P.email || '';
+    var rows = (mail ? [{ name: 'E-mail', handle: mail, url: 'mailto:' + mail, preview: mail, mail: true }] : []).concat(CH.map(function (c) {
       return { name: c.name, handle: c.handle || c.url.replace(/^https?:\/\/(www\.)?/, ''), url: c.url, preview: c.url.replace(/^https?:\/\/(www\.)?/, '') };
     }));
     ul.innerHTML = rows.map(function (r, i) {
@@ -159,7 +160,29 @@
     qsa('[data-content="equippedCount"]').forEach(function (el) { el.textContent = items.length + '/' + total + ' slots filled'; });
   });
 
-  /* ---------- 6. games ---------- */
+  /* ---------- 6. certifications (shown inside About) ---------- */
+  each('certifications', function (box) {
+    var items = (C.certifications || []).filter(function (c) { return c && c.published && tx(c.title); });
+    if (!items.length) { box.innerHTML = '<p class="a-credentials__empty t-mono t-micro">Credentials will appear here when published.</p>'; return; }
+    box.innerHTML = items.map(function (c, i) {
+      var media = safeMediaUrl(c.media), isPdf = /\.pdf(?:$|[?#])/i.test(media);
+      var visual = media ? (isPdf
+        ? '<a class="a-credential__file t-mono t-micro" href="' + esc(media) + '" target="_blank" rel="noopener" data-cursor="link">Open certificate PDF ↗</a>'
+        : '<a class="a-credential__media" href="' + esc(media) + '" target="_blank" rel="noopener" data-cursor="view" data-cursor-text="View"><img src="' + esc(media) + '" alt="' + esc(tx(c.title)) + ' certificate" loading="lazy"></a>') : '';
+      var verify = safeUrl(c.verificationUrl);
+      return '<article class="a-credential" data-reveal="slot" data-reveal-start="top 85%">' +
+        '<div class="a-credential__index t-mono t-micro">CREDENTIAL — ' + pad(i + 1) + '</div>' +
+        (visual ? '<div class="a-credential__visual">' + visual + '</div>' : '') +
+        '<div class="a-credential__body"><h3 class="a-credential__title t-h3">' + esc(tx(c.title)) + '</h3>' +
+        '<p class="a-credential__issuer t-mono t-micro">' + esc(tx(c.issuer)) + (tx(c.date) ? ' · ' + esc(tx(c.date)) : '') + '</p>' +
+        (tx(c.description) ? '<p class="a-credential__description">' + esc(tx(c.description)) + '</p>' : '') +
+        (tx(c.credentialId) ? '<p class="a-credential__id t-mono t-micro">Credential ID: ' + esc(tx(c.credentialId)) + '</p>' : '') +
+        (verify ? '<a class="a-credential__verify t-mono t-micro" href="' + esc(verify) + '" target="_blank" rel="noopener" data-cursor="link">Verify credential ↗</a>' : '') +
+        '</div></article>';
+    }).join('');
+  });
+
+  /* ---------- 7. games ---------- */
   var GAMES = C.games || [];
   each('gameStats', function (ul) {
     ul.innerHTML = (C.gameStats || []).map(function (s) {
@@ -177,12 +200,28 @@
       var action = link
         ? '<a class="g-level__play t-mono" href="' + esc(link) + '" target="_blank" rel="noopener" data-cursor="link">' + esc(tx(g.linkLabel) || 'Play ▶') + '</a>'
         : (tx(g.linkLabel) ? '<span class="g-level__play g-level__play--soon t-mono">' + esc(tx(g.linkLabel)) + '</span>' : '');
-      var flip = notes.length ? '<button type="button" class="g-level__flip t-mono t-micro" data-cursor="link" aria-label="' + 'Show developer notes' + '"><span>' + 'Dev note' + '</span> ↻</button>' : '';
-      var back = notes.length ? '<div class="g-level__face g-level__back" aria-hidden="true"><p class="g-level__num t-mono t-micro">LV ' + st + ' · ' + 'What I did' + '</p><h3 class="g-level__title t-h3">' + title + '</h3>' +
-        '<ol class="g-level__did">' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol>' +
+      var shots = Array.isArray(g.screenshots) ? g.screenshots.filter(Boolean) : [];
+      var video = safeMediaUrl(g.video);
+      var videoUrl = safeUrl(g.videoUrl);
+      var embed = '';
+      if (videoUrl) {
+        var yt = videoUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+        var vm = videoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+        if (yt) embed = 'https://www.youtube-nocookie.com/embed/' + yt[1];
+        else if (vm) embed = 'https://player.vimeo.com/video/' + vm[1];
+      }
+      var hasMedia = !!(shots.length || video || embed);
+      var flip = (notes.length || hasMedia) ? '<button type="button" class="g-level__flip t-mono t-micro" data-cursor="link" aria-label="Show game media and developer notes"><span>' + (hasMedia ? 'Media / notes' : 'Dev note') + '</span> ↻</button>' : '';
+      var media = '';
+      if (video) media += '<div class="g-level__media-video"><video controls preload="metadata" src="' + esc(video) + '"></video></div>';
+      else if (embed) media += '<div class="g-level__media-video"><iframe src="' + esc(embed) + '" title="' + title + ' gameplay video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
+      if (shots.length) media += '<div class="g-level__gallery">' + shots.map(function (src, si) { var u = safeMediaUrl(src); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener" aria-label="Open screenshot ' + (si + 1) + '"><img src="' + esc(u) + '" alt="' + title + ' gameplay screenshot ' + (si + 1) + '" loading="lazy"></a>' : ''; }).join('') + '</div>';
+      var back = (notes.length || hasMedia) ? '<div class="g-level__face g-level__back" aria-hidden="true"><p class="g-level__num t-mono t-micro">LV ' + st + ' · ' + (hasMedia ? 'Gameplay media & development' : 'What I did') + '</p><h3 class="g-level__title t-h3">' + title + '</h3>' + media +
+        (notes.length ? '<ol class="g-level__did">' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol>' : '') +
         '<button type="button" class="g-level__close t-mono t-micro" data-cursor="link"><span>' + 'Close' + '</span> ✕</button></div>' : '';
+      var coverImage = safeMediaUrl(g.coverImage);
       return '<article class="g-level" data-level="' + i + '" data-cover="' + esc(g.cover || 'shelf') + '"><div class="g-level__inner"><div class="g-level__face g-level__front">' +
-        '<div class="g-level__cover" data-cursor="view" data-cursor-text="' + 'VIEW' + '"><canvas class="g-level__canvas" aria-hidden="true"></canvas><span class="g-level__stage t-mono">' + st + '</span></div>' +
+        '<div class="g-level__cover' + (coverImage ? ' has-custom-cover' : '') + '" data-cursor="view" data-cursor-text="' + 'VIEW' + '"><canvas class="g-level__canvas" aria-hidden="true"></canvas>' + (coverImage ? '<img class="g-level__cover-image" src="' + esc(coverImage) + '" alt="' + title + ' cover" loading="lazy">' : '') + '<span class="g-level__stage t-mono">' + st + '</span></div>' +
         '<div class="g-level__info"><p class="g-level__num t-mono t-micro">LV ' + st + ' · ' + sku + '</p><h3 class="g-level__title t-h3">' + title + '</h3>' +
         '<dl class="g-level__meta t-mono t-micro">' + meta + '</dl><p class="g-level__desc t-small">' + esc(tx(g.desc)) + '</p>' +
         '<ul class="g-level__tags t-mono t-micro" lang="en">' + (g.tags || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +

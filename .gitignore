@@ -1,3 +1,7 @@
+# Cloudflare local development state
+.wrangler/
+cloudflare-worker/.wrangler/
+cloudflare-worker/.dev.vars
 # Admin secrets & local backups
 admin.config.json
 assets/data/backups/
@@ -9,3 +13,9 @@ Thumbs.db
 .idea/
 node_modules/
 *.tmp
+
+# Cloudflare local development secrets and state
+cloudflare-worker/.dev.vars
+cloudflare-worker/.wrangler/
+.env
+.env.*

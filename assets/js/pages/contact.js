@@ -10,7 +10,7 @@
 
   var doc = document;
   var root = doc.documentElement;
-  var EMAIL = (window.SITE_CONTENT && window.SITE_CONTENT.profile && window.SITE_CONTENT.profile.email) || 'you@example.com';
+  var EMAIL = (window.SITE_CONTENT && window.SITE_CONTENT.profile && window.SITE_CONTENT.profile.email) || '';
 
   /* ------------------------------------------------------------------
      Defensive bridge to window.SITE
@@ -321,10 +321,11 @@
     });
 
     email.addEventListener('click', function () {
+      if (!EMAIL) { toast('Contact details will be added before publication.', 'info'); return; }
       var s = S();
       if (!s) {
         // core missing → copy ourselves
-        try { navigator.clipboard.writeText(EMAIL); } catch (e) {}
+        try { if (EMAIL) navigator.clipboard.writeText(EMAIL); } catch (e) {}
       }
       email.classList.add('is-copied');
       bg('pulse', 0.5);
@@ -359,6 +360,7 @@
     var fName = qs('#c-name', form), fEmail = qs('#c-email', form), fMsg = qs('#c-message', form);
     var radios = qsa('input[name="type"]', form);
     var btn = qs('.c-submit', form), bar = qs('.c-submit__bar', form);
+    if (!EMAIL && btn) { btn.disabled = true; btn.title = 'Contact details will be added before publication.'; }
     var label = qs('.c-submit__label', form), pct = qs('.c-submit__pct', form);
     var scan = qs('.c-quest__scan', form), live = qs('.c-quest__live', form);
     var log = qs('.c-log'), logSubject = qs('.c-log__subject'), logGiver = qs('.c-log__giver');
@@ -474,7 +476,7 @@
       if (c && c._saved) c._saved();
       toast(t('contact.form.toastOpening'), 'ok');
       var href = mailto();
-      setTimeout(function () { window.location.href = href; }, 380);
+      if (EMAIL) setTimeout(function () { window.location.href = href; }, 380);
       setTimeout(reset, 4200);
     }
 

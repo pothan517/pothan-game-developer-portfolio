@@ -21,13 +21,13 @@
       <label class="ad-field"><span>Password</span><input type="password" id="ad-password" autocomplete="current-password" required autofocus></label>
       <button class="ad-btn ad-btn--solid" type="submit">Log in</button>
       <p class="ad-login__err ad-mono" id="ad-login-err" role="alert"></p>
-      <p class="ad-dim ad-small">The password is in <code>admin.config.json</code> in the project folder.</p>
+      <p class="ad-dim ad-small">Use your configured online Admin API, or run the local admin server for local editing.</p>
     </form>
   </div>
 
   <div class="ad-app" id="ad-app" hidden>
     <header class="ad-top">
-      <div class="ad-brand"><span class="ad-brand__mark">PN</span><div><strong>Admin panel</strong><span class="ad-mono ad-dim" id="ad-mode">—</span></div></div>
+      <div class="ad-brand"><span class="ad-brand__mark">BPK</span><div><strong>Admin panel</strong><span class="ad-mono ad-dim" id="ad-mode">—</span></div></div>
       <div class="ad-top__actions">
         <span class="ad-dirty ad-mono" id="ad-dirty" hidden>● Unsaved changes</span>
         <button class="ad-btn" type="button" id="ad-preview" title="Show the draft on the site in this browser">Preview ↗</button>
@@ -52,6 +52,7 @@
         <button type="button" data-tab="general" class="is-active">General & contact</button>
         <button type="button" data-tab="projects">Projects</button>
         <button type="button" data-tab="games">Games</button>
+        <button type="button" data-tab="certifications">Certifications</button>
         <button type="button" data-tab="about">About</button>
         <button type="button" data-tab="home">Home</button>
         <button type="button" data-tab="texts">All texts</button>
@@ -72,6 +73,7 @@
   <script src="assets/js/i18n/projects.js"></script>
   <script src="assets/js/i18n/contact.js"></script>
   <script src="assets/data/content.js"></script>
+  <script src="assets/data/remote-admin-config.js"></script>
   <script src="assets/js/admin.js"></script>
 </body>
 </html>
