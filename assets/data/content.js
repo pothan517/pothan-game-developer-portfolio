@@ -95,7 +95,9 @@ window.SITE_CONTENT = {
       ],
       "screenshots": [
         "assets/uploads/games/advanced-3d-endless-runner/myd9l7ju-6c299338.png",
-        "assets/uploads/games/advanced-3d-endless-runner/myd9l8g2-3b674cd6.png"
+        "assets/uploads/games/advanced-3d-endless-runner/myd9l8g2-3b674cd6.png",
+        "assets/uploads/games/advanced-3d-endless-runner/myd9q5c4-47b92ce7.png",
+        "assets/uploads/games/advanced-3d-endless-runner/myd9qf7m-1a8bebb1.png"
       ]
     },
     {
