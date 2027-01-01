@@ -1,7 +1,7 @@
 /* INVENTORY — site content. Published by the online Admin Panel. */
 window.SITE_CONTENT = {
   "version": 2,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "profile": {
     "name": "BADISA POTHAN KUMAR",
     "email": "pothankumarchekry@gmai.com",
@@ -17,100 +17,85 @@ window.SITE_CONTENT = {
     },
     {
       "name": "LinkedIn",
-      "handle": "in/username",
-      "url": "https://www.linkedin.com/",
+      "handle": "BADISA POTHAN KUMAR",
+      "url": "https://www.linkedin.com/in/badisa-pothan-kumar-1b5133351/",
       "menu": true
     },
     {
       "name": "itch.io",
-      "handle": "",
-      "url": "",
+      "handle": "@pothan",
+      "url": "https://pothan.itch.io/",
       "menu": false
     }
   ],
   "projects": [
     {
       "id": "project-one",
-      "title": "Project One",
-      "category": "Web app",
+      "title": "Advanced 3D Runner",
+      "category": "Web page",
       "status": "Active",
       "year": "2026",
-      "summary": "A one or two sentence summary of the project: what it does, who it is for and why you built it.",
+      "summary": "Advanced 3D Endless Runner is a 3D arcade-style running game developed using Unity 6 and C#. Players navigate through an endless environment, switching between three lanes to avoid obstacles, jumping over barriers, and collecting coins while trying to achieve the highest possible score.\nThe game features progressively increasing difficulty, dynamic obstacle and coin spawning, score tracking, high-score persistence, audio management, and responsive gameplay controls.\nDesigned with both PC and mobile platforms in mind, the game includes keyboard, mouse, and touch controls, along with an interactive UI featuring a main menu, countdown system, pause menu, and game-over screen.\n\nThis project demonstrates my understanding of Unity game development, gameplay programming, player movement, spawning systems, UI implementation, and game-state management.",
       "features": [
-        "A key feature or highlight",
-        "Another thing worth mentioning",
-        "A technical detail you are proud of"
+        "* Three-Lane Movement: Smooth left and right movement between three running lanes.",
+        "* Dynamic Difficulty: Player speed and obstacle difficulty progressively increase during gameplay.",
+        "* Obstacle Avoidance: Jump over obstacles to survive and continue running.",
+        "* Coin Collection: Collect coins and track gameplay scores.",
+        "* Procedural Spawning: Dynamic obstacle and coin spawning with configurable intervals and patterns.",
+        "* Score System: Real-time scoring and persistent high-score tracking.",
+        "* Complete UI System: Main menu, countdown, pause menu, and game-over screen.",
+        "* Audio Management: Background music, countdown sounds, game-over audio, and UI sound effects.",
+        "* Cross-Platform Controls: Keyboard and mouse controls for PC, with touch controls for mobile.",
+        "* 3D Environment: Customised low-poly environment featuring roads, buildings, trees, plants, and environmental decorations."
       ],
       "stack": [
-        "JavaScript",
-        "Node.js"
+        "Unity 6",
+        "C#",
+        "Git & GitHub",
+        "itch.io",
+        "platform - PCs & Mobiles"
       ],
-      "repo": "https://github.com/",
-      "demo": "",
-      "private": false
-    },
-    {
-      "id": "project-two",
-      "title": "Project Two",
-      "category": "Automation",
-      "status": "Completed",
-      "year": "2025",
-      "summary": "Describe the problem this project solves and the result. Keep it short — the card has room for a summary, a few highlights and the stack.",
-      "features": [
-        "What makes it useful",
-        "How it works under the hood",
-        "What you learned building it"
-      ],
-      "stack": [
-        "Python",
-        "REST API"
-      ],
-      "repo": "",
-      "demo": "",
-      "private": true
-    },
-    {
-      "id": "project-three",
-      "title": "Project Three",
-      "category": "Tool",
-      "status": "In progress",
-      "year": "2026",
-      "summary": "A placeholder for a third project. Add, remove and reorder projects from the admin panel or directly in this file.",
-      "features": [
-        "Highlight one",
-        "Highlight two"
-      ],
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "repo": "",
-      "demo": "https://example.com/",
+      "repo": "https://github.com/pothan517",
+      "demo": "https://pothan.itch.io/advanced-endless-run-3d",
       "private": false
     }
   ],
   "games": [
     {
-      "id": "game-one",
+      "id": "advanced-3d-endless-runner",
       "cover": "city",
-      "status": "In development",
-      "title": "Game One",
-      "genre": "Action",
-      "role": "Solo developer",
-      "engine": "Engine · Language",
+      "status": "Completed",
+      "title": "Advanced 3D Endless Runner",
+      "genre": "3D Endless Runner",
+      "role": "Solo Game Developer",
+      "engine": "Unity 6 · C# · PC / WebGL · Mobile",
       "year": "2026",
-      "desc": "A short pitch for your game: the genre, the hook and where it stands right now.",
+      "desc": "Advanced 3D Endless Runner is a 3D arcade running game developed using Unity 6 and C#. Navigate through three lanes, jump over obstacles, collect coins and survive as the gameplay progressively becomes more challenging.\nThe game features dynamic obstacle spawning, progressive difficulty, score tracking, audio management and complete game-flow systems, including a main menu, countdown, pause and game-over screens.\nDeveloped with PC keyboard and mouse controls, alongside mobile touch controls, featuring a custom low-poly 3D environment.",
       "tags": [
+        "Unity 6",
+        "C#",
+        "3D",
+        "Endless Runner",
+        "Arcade",
         "PC",
-        "Singleplayer"
+        "WebGL",
+        "Mobile",
+        "Single Player"
       ],
-      "link": "",
-      "linkLabel": "Coming soon",
+      "link": "https://pothan.itch.io/advanced-endless-run-3d",
+      "linkLabel": "Play on itch.io",
       "notes": [
-        "What you built: a system, a mechanic or a tool.",
-        "A challenge you ran into and how you solved it.",
-        "What is next for the project."
+        "Designed and implemented a three-lane movement system with jumping mechanics.",
+        "Developed dynamic obstacle and coin spawning with progressively increasing difficulty.",
+        "Implemented score tracking, coin collection and persistent high-score functionality.",
+        "Built complete game-flow systems including main menu, countdown, pause and game-over screens.",
+        "Integrated audio management, UI interactions and gameplay sound effects.",
+        "Implemented PC keyboard/mouse and mobile touch controls.",
+        "Created a custom low-poly 3D environment with buildings, trees, roads and environmental objects."
+      ],
+      "screenshots": [
+        "assets/uploads/games/advanced-3d-endless-runner/myd9l7ju-6c299338.png",
+        "assets/uploads/games/advanced-3d-endless-runner/myd9l8g2-3b674cd6.png"
       ]
     },
     {
@@ -132,7 +117,8 @@ window.SITE_CONTENT = {
       "notes": [
         "Scoped the idea to fit the deadline.",
         "Shipped a playable build with the team."
-      ]
+      ],
+      "screenshots": []
     },
     {
       "id": "game-three",
@@ -151,7 +137,8 @@ window.SITE_CONTENT = {
       "linkLabel": "",
       "notes": [
         "Explored a mechanic in a small, testable scope."
-      ]
+      ],
+      "screenshots": []
     }
   ],
   "gameStats": [
@@ -173,7 +160,7 @@ window.SITE_CONTENT = {
   ],
   "loadout": [
     {
-      "name": "Engine",
+      "name": "Unity 6",
       "glyph": "En",
       "role": "Game engine"
     },
